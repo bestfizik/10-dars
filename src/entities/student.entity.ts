@@ -3,14 +3,15 @@ import { Group } from '../entities/group.entity';
 
 @Entity()
 export class Student {
-  @PrimaryGeneratedColumn() id: number;
+  @PrimaryGeneratedColumn() 
+  id: number
 
   @Column()
-  name: string;
+  name: string
 
   @Column({ unique: true })
-  email: string;
+  email: string
 
   @ManyToOne(() => Group, group => group.students, { nullable: true })
-  group: Group;
+  group: Group
 }

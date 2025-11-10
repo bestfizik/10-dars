@@ -4,14 +4,14 @@ import { Student } from '../entities/student.entity';
 
 @Entity()
 export class Group {
-  @PrimaryGeneratedColumn() id: number;
+  @PrimaryGeneratedColumn() id: number
 
   @Column()
-  name: string;
+  name: string
 
   @ManyToOne(() => Teacher, { nullable: true })
-  teacher: Teacher;
+  teacher: Teacher
 
   @OneToMany(() => Student, student => student.group)
-  students: Student[];
+  students: Student[]
 }

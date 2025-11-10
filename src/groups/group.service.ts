@@ -7,26 +7,26 @@ export class GroupsService {
   private repo = postgresDataSource.getRepository(Group);
 
   findAll() {
-    return this.repo.find({ relations: ['teacher', 'students'] });
+    return this.repo.find({ relations: ['teacher', 'students'] })
   }
 
   findOne(id: number) {
-    return this.repo.findOne({ where: { id }, relations: ['teacher', 'students'] });
+    return this.repo.findOne({ where: { id }, relations: ['teacher', 'students'] })
   }
 
   create(data: Partial<Group>) {
-    return this.repo.save(this.repo.create(data));
+    return this.repo.save(this.repo.create(data))
   }
 
   update(id: number, data: Partial<Group>) {
-    return this.repo.update(id, data);
+    return this.repo.update(id, data)
   }
 
   remove(id: number) {
-    return this.repo.delete(id);
+    return this.repo.delete(id)
   }
 
   assignTeacher(groupId: number, teacherId: number) {
-    return this.repo.update(groupId, { teacher: { id: teacherId } });
+    return this.repo.update(groupId, { teacher: { id: teacherId } })
   }
 }
